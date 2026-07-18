@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT GEN PRODUCTS — AirPods, Cases & Accessories</title>
+<meta name="description" content="Next Gen Products — premium AirPods, cases, chargers and accessories.">
+
+<!-- React + Babel (in-browser, no build step needed) -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- 4D-style intro splash, plays before the store appears -->
+<div id="intro">
+  <div class="intro-scene">
+    <div class="intro-cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+    <div class="intro-title" data-text="NEXT GEN PRODUCTS">NEXT GEN PRODUCTS</div>
+    <div class="intro-sub">LOADING THE FUTURE OF SOUND</div>
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  </div>
+  <div class="intro-particles"></div>
+</div>
+
+<div class="grid-bg"></div>
+<div id="root"></div>
+
+<!-- Vanilla JS: runs the intro animation independent of React -->
+<script src="js/animations.js"></script>
+
+<!-- App code (Babel-transformed in browser) -->
+<script type="text/babel" src="js/data.js"></script>
+<script type="text/babel" src="js/components.js"></script>
+<script type="text/babel" src="js/pages.js"></script>
+<script type="text/babel" src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+:root{
+  --bg:#0a0a0f;
+  --bg-alt:#111116;
+  --pink:#ff2e88;
+  --cyan:#00f0ff;
+  --card:#15151d;
+  --line:#26262f;
+  --text:#eef0f5;
+  --muted:#8a8a99;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;}
+#root{min-height:100vh;position:relative;z-index:1;opacity:0;}
+#root.ready{animation:rootIn .8s ease forwards;}
+@keyframes rootIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--cyan));border-radius:5px;}
+
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,46,136,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.06) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:gridmove 20s linear infinite;
+}
+@keyframes gridmove{0%{background-position:0 0;}100%{background-position:40px 40px;}}
+
+/* ---------------- 4D INTRO ---------------- */
+#intro{
+  position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 40%, #14141d 0%, #06060a 70%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity .6s ease, visibility .6s ease;
+  perspective:1200px;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.intro-scene{display:flex;flex-direction:column;align-items:center;gap:26px;transform-style:preserve-3d;}
+
+.intro-cube{
+  width:90px;height:90px;position:relative;transform-style:preserve-3d;
+  animation:cubeSpin 4.5s linear infinite;
+  margin-bottom:10px;
+}
+.intro-cube .face{
+  position:absolute;width:90px;height:90px;
+  border:1.5px solid var(--cyan);
+  background:linear-gradient(135deg, rgba(255,46,136,0.15), rgba(0,240,255,0.1));
+  box-shadow:0 0 18px rgba(0,240,255,0.35) inset;
+}
+.front{transform:translateZ(45px);}
+.back{transform:translateZ(-45px) rotateY(180deg);}
+.right{transform:rotateY(90deg) translateZ(45px);}
+.left{transform:rotateY(-90deg) translateZ(45px);}
+.top{transform:rotateX(90deg) translateZ(45px);}
+.bottom{transform:rotateX(-90deg) translateZ(45px);}
+
+@keyframes cubeSpin{
+  0%{transform:rotateX(0deg) rotateY(0deg) rotateZ(0deg);}
+  50%{transform:rotateX(180deg) rotateY(180deg) rotateZ(20deg);}
+  100%{transform:rotateX(360deg) rotateY(360deg) rotateZ(0deg);}
+}
+
+.intro-title{
+  font-size:clamp(26px,5vw,42px);font-weight:900;letter-spacing:4px;position:relative;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.intro-title::before, .intro-title::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+}
+.intro-title::before{animation:glitchTop 2.4s infinite linear alternate-reverse;clip-path:inset(0 0 60% 0);}
+.intro-title::after{animation:glitchBottom 2.1s infinite linear alternate-reverse;clip-path:inset(60% 0 0 0);}
+@keyframes glitchTop{0%{transform:translate(0,0);}20%{transform:translate(-2px,-1px);}40%{transform:translate(2px,1px);}60%{transform:translate(-1px,1px);}100%{transform:translate(0,0);}}
+@keyframes glitchBottom{0%{transform:translate(0,0);}25%{transform:translate(2px,1px);}50%{transform:translate(-2px,-1px);}75%{transform:translate(1px,-1px);}100%{transform:translate(0,0);}}
+
+.intro-sub{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+
+.intro-bar{width:220px;height:4px;background:#1c1c24;border-radius:4px;overflow:hidden;margin-top:6px;}
+.intro-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--cyan));animation:barFill 2.6s ease forwards;}
+@keyframes barFill{to{width:100%;}}
+
+.intro-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.intro-particles span{
+  position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;
+  background:var(--cyan);opacity:.7;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:.8;}
+  100%{transform:translateY(-110vh) translateX(20px);opacity:0;}
+}
+
+/* ---------------- SHARED UI ---------------- */
+.glow-text{
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:900;letter-spacing:2px;
+}
+.btn{
+  font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:12px 22px;border:none;border-radius:6px;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+  font-size:13px;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(90deg,var(--pink),var(--cyan));color:#000;}
+.btn-primary:hover{box-shadow:0 0 22px rgba(255,46,136,.5);}
+.btn-outline{background:transparent;border:1.5px solid var(--cyan);color:var(--cyan);}
+.btn-outline:hover{box-shadow:0 0 16px rgba(0,240,255,.4);}
+.btn-danger{background:#2a1520;color:#ff6b93;border:1px solid #ff2e8850;}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.card:hover{border-color:var(--pink);transform:translateY(-4px);}
+
+.fade-up{animation:fadeUp .5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+input,select,textarea{
+  background:#0d0d13;border:1px solid var(--line);color:var(--text);
+  padding:10px 12px;border-radius:6px;font-size:14px;width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);}
+
+.toast{
+  position:fixed;top:20px;right:20px;z-index:200;
+  background:var(--card);border:1px solid var(--pink);border-radius:8px;
+  padding:14px 18px;color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.5);
+  animation:slidein .25s ease;
+}
+@keyframes slidein{from{transform:translateX(30px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+.hero-float{animation:heroFloat 6s ease-in-out infinite;}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotateZ(0deg);}50%{transform:translateY(-14px) rotateZ(1.5deg);}}
